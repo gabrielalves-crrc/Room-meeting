@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserva de Salas - 房间预订</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="logo-new">
+                <img src="logotipo-att.jpeg" alt="">
+            </div>
+            <div class="logo">
+
+                <i class="fas fa-calendar-alt"></i>
+                <h1>Reserva de Salas - <span class="chinese">房间预订</span></h1>
+            </div>
+            <div class="user-info">
+                <span class="user-name">Admin</span>
+                <div class="user-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <div class="date-section">
+                    <h3><i class="fas fa-calendar-day"></i> Data</h3>
+                    <input type="date" id="data-selector" class="date-input" value="2026-03-02">
+                </div>
+
+                <div class="filters-section">
+                    <h3><i class="fas fa-filter"></i> Filtrar Salas</h3>
+                    <div class="filter-options">
+                        <label class="filter-item">
+                            <input type="checkbox" id="filter-todas" checked>
+                            <span>Todas</span>
+                        </label>
+                        <label class="filter-item">
+                            <input type="checkbox" id="filter-disponiveis">
+                            <span>Disponíveis agora</span>
+                        </label>
+                        <label class="filter-item">
+                            <input type="checkbox" id="filter-projetor">
+                            <span><i class="fas fa-video"></i> Com Projetor</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="next-reservations">
+                    <h3><i class="fas fa-clock"></i> Próximas Reservas</h3>
+                    <div id="proximas-reservas" class="reservations-list">
+                        <div class="loading">Carregando...</div>
+                    </div>
+                </div>
+
+                <div class="legend">
+                    <h3><i class="fas fa-info-circle"></i> Legenda</h3>
+                    <div class="legend-items">
+                        <div class="legend-item">
+                            <span class="color-dot available"></span>
+                            <span>Disponível</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="color-dot reserved"></span>
+                            <span>Reservado</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="color-dot in-use"></span>
+                            <span>Em uso agora</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="color-dot fixed"></span>
+                            <span>Sala Fixa</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="salas-container">
+                <div class="section-title">
+                    <h2><i class="fas fa-door-open"></i>Salas de Reunião - 会议室</h2>
+                </div>
+
+                <div class="salas-grid" id="salas-brasil">
+                    <div class="sala-card" data-sala="A1" data-tipo="reuniao" data-capacidade="8"
+                        data-equipamentos="projetor, quadro" data-setor="brasil">
+                        <div class="sala-header">
+                            <span class="sala-nome">A1</span>
+                            <span class="sala-icone"><i class="fas fa-users"></i></span>
+                        </div>
+                        <div class="sala-info">
+                            <span class="sala-capacidade"><i class="fas fa-user-friends"></i> 8 pessoas</span>
+                            <span class="sala-equipamentos"><i class="fas fa-video"></i> Projetor</span>
+                        </div>
+                        <div class="sala-status available">Disponível</div>
+                    </div>
+
+                    <div class="sala-card" data-sala="A2" data-tipo="reuniao" data-capacidade="4"
+                        data-equipamentos="quadro" data-setor="brasil">
+                        <div class="sala-header">
+                            <span class="sala-nome">A2</span>
+                            <span class="sala-icone"><i class="fas fa-user"></i></span>
+                        </div>
+                        <div class="sala-info">
+                            <span class="sala-capacidade"><i class="fas fa-user-friends"></i> 4 pessoas</span>
+                            <span class="sala-equipamentos"><i class="fas fa-chalkboard"></i> Quadro</span>
+                        </div>
+                        <div class="sala-status available">Disponível</div>
+                    </div>
+
+                    <div class="sala-card" data-sala="A3" data-tipo="reuniao" data-capacidade="6"
+                        data-equipamentos="projetor" data-setor="brasil">
+                        <div class="sala-header">
+                            <span class="sala-nome">A3</span>
+                            <span class="sala-icone"><i class="fas fa-users"></i></span>
+                        </div>
+                        <div class="sala-info">
+                            <span class="sala-capacidade"><i class="fas fa-user-friends"></i> 6 pessoas</span>
+                            <span class="sala-equipamentos"><i class="fas fa-video"></i> Projetor</span>
+                        </div>
+                        <div class="sala-status available">Disponível</div>
+                    </div>
+
+                    <div class="sala-card fixed" data-sala="A4" data-tipo="fixa" data-setor="brasil">
+                        <div class="sala-header">
+                            <span class="sala-nome">A4</span>
+                            <span class="sala-icone"><i class="fas fa-user-tie"></i></span>
+                        </div>
+                        <div class="sala-info">
+                            <span class="sala-ocupante"><i class="fas fa-user"></i> João Silva</span>
+                        </div>
+                        <div class="sala-status fixed">Sala Fixa</div>
+                    </div>
+                </div>
+
+                <div class="salas-grid" id="salas-china">
+                    <div class="sala-card" data-sala="B1" data-tipo="reuniao" data-capacidade="6"
+                        data-equipamentos="projetor" data-setor="china">
+                        <div class="sala-header">
+                            <span class="sala-nome">B1</span>
+                            <span class="sala-icone"><i class="fas fa-users"></i></span>
+                        </div>
+                        <div class="sala-info">
+                            <span class="sala-capacidade"><i class="fas fa-user-friends"></i> 6 pessoas</span>
+                            <span class="sala-equipamentos"><i class="fas fa-video"></i> Projetor</span>
+                        </div>
+                        <div class="sala-status available">Disponível</div>
+                    </div>
+
+                    <div class="sala-card" data-sala="B2" data-tipo="reuniao" data-capacidade="4"
+                        data-equipamentos="quadro" data-setor="china">
+                        <div class="sala-header">
+                            <span class="sala-nome">B2</span>
+                            <span class="sala-icone"><i class="fas fa-users"></i></span>
+                        </div>
+                        <div class="sala-info">
+                            <span class="sala-capacidade"><i class="fas fa-user-friends"></i> 4 pessoas</span>
+                            <span class="sala-equipamentos"><i class="fas fa-chalkboard"></i> Quadro</span>
+                        </div>
+                        <div class="sala-status available">Disponível</div>
+                    </div>
+
+                    <div class="sala-card" data-sala="B3" data-tipo="reuniao" data-capacidade="8"
+                        data-equipamentos="tv, videoconferencia" data-setor="china">
+                        <div class="sala-header">
+                            <span class="sala-nome">B3</span>
+                            <span class="sala-icone"><i class="fas fa-users"></i></span>
+                        </div>
+                        <div class="sala-info">
+                            <span class="sala-capacidade"><i class="fas fa-user-friends"></i> 8 pessoas</span>
+                            <span class="sala-equipamentos"><i class="fas fa-tv"></i> TV + VC</span>
+                        </div>
+                        <div class="sala-status available">Disponível</div>
+                    </div>
+
+                    <div class="sala-card fixed" data-sala="B4" data-tipo="fixa" data-setor="china">
+                        <div class="sala-header">
+                            <span class="sala-nome">B4</span>
+                            <span class="sala-icone"><i class="fas fa-user-tie"></i></span>
+                        </div>
+                        <div class="sala-info">
+                            <span class="sala-ocupante"><i class="fas fa-user"></i> Maria Chen</span>
+                        </div>
+                        <div class="sala-status fixed">Sala Fixa</div>
+                    </div>
+
+                    <div class="sala-card fixed" data-sala="B5" data-tipo="fixa" data-setor="china">
+                        <div class="sala-header">
+                            <span class="sala-nome">B5</span>
+                            <span class="sala-icone"><i class="fas fa-user-tie"></i></span>
+                        </div>
+                        <div class="sala-info">
+                            <span class="sala-ocupante"><i class="fas fa-user"></i> Zhang Wei</span>
+                        </div>
+                        <div class="sala-status fixed">Sala Fixa</div>
+                    </div>
+
+                    <div class="sala-card server" data-sala="Server" data-tipo="server" data-setor="china">
+                        <div class="sala-header">
+                            <span class="sala-nome">Server</span>
+                            <span class="sala-icone"><i class="fas fa-server"></i></span>
+                        </div>
+                        <div class="sala-info">
+                            <span class="sala-ocupante"><i class="fas fa-tools"></i> Data Center</span>
+                        </div>
+                        <div class="sala-status fixed">Acesso Restrito</div>
+                    </div>
+                </div>
+
+                <div class="sala-info-panel" id="sala-info-panel" style="display: none;">
+                    <h3 id="sala-info-nome"></h3>
+                    <div class="sala-info-detalhes">
+                        <p><i class="fas fa-users"></i> Capacidade: <span id="sala-info-capacidade"></span></p>
+                        <p><i class="fas fa-tools"></i> Equipamentos: <span id="sala-info-equipamentos"></span></p>
+                        <p><i class="fas fa-clock"></i> Status: <span id="sala-info-status"></span></p>
+                    </div>
+                    <button class="btn-reservar" id="btn-reservar-sala">Reservar Sala</button>
+                </div>
+            </main>
+
+            <aside class="reservas-panel">
+                <div class="panel-header">
+                    <h3><i class="fas fa-calendar-day"></i> Reservas do Dia</h3>
+                    <span id="data-atual" class="data-atual">terça-feira, 2 de março de 2026</span>
+                </div>
+
+                <div class="reservas-lista" id="reservas-lista">
+
+                </div>
+            </aside>
+        </div>
+
+        <div id="modal-reserva" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-calendar-plus"></i> Nova Reserva</h2>
+                    <span class="close">&times;</span>
+                </div>
+                <form id="form-reserva">
+                    <input type="hidden" id="reserva-sala-id" name="sala_id">
+                    <input type="hidden" id="reserva-data" name="data" value="2026-03-02">
+
+                    <div class="form-group">
+                        <label><i class="fas fa-door-open"></i> Sala:</label>
+                        <div class="sala-info-display" id="reserva-sala-nome">-</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-heading"></i> Título da Reunião:</label>
+                        <input type="text" id="reserva-titulo" name="titulo" required
+                            placeholder="Ex: Reunião de Planejamento">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-clock"></i> Início:</label>
+                            <select id="reserva-hora-inicio" name="hora_inicio" required>
+                                <option value="">Selecione</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-clock"></i> Fim:</label>
+                            <select id="reserva-hora-fim" name="hora_fim" required>
+                                <option value="">Selecione</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-align-left"></i> Descrição:</label>
+                        <textarea id="reserva-descricao" name="descricao" rows="3"
+                            placeholder="Pauta da reunião, participantes..."></textarea>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="submit" class="btn-primary">Confirmar</button>
+                        <button type="button" class="btn-secondary" onclick="fecharModal()">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+<!-- LADO PAULISTA E LADO SANTOS -->
+
+</html>

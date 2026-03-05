@@ -1,0 +1,689 @@
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --dark: #1e293b;
+    --light: #f8fafc;
+    --gray: #64748b;
+    --border: #e2e8f0;
+    --available: #10b981;
+    --reserved: #f59e0b;
+    --in-use: #ef4444;
+    --fixed: #64748b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 1600px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    background: white;
+    border-bottom: 2px solid var(--border);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo i {
+    font-size: 28px;
+    color: var(--primary);
+}
+
+.logo h1 {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--dark);
+}
+
+.logo .chinese {
+    font-size: 20px;
+    color: var(--gray);
+    font-weight: 400;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-name {
+    font-weight: 500;
+    color: var(--dark);
+}
+
+.user-avatar i {
+    font-size: 32px;
+    color: var(--primary);
+}
+
+.main-content {
+    display: grid;
+    grid-template-columns: 280px 1fr 320px;
+    gap: 20px;
+    padding: 20px;
+    background: var(--light);
+}
+
+.sidebar {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--gray);
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sidebar h3 i {
+    color: var(--primary);
+}
+
+.date-input {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    margin-bottom: 20px;
+}
+
+.filter-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filter-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.filter-item input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+}
+
+.reservations-list {
+    max-height: 200px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+}
+
+.reservation-mini {
+    padding: 10px;
+    background: var(--light);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    border-left: 3px solid var(--primary);
+}
+
+.reservation-mini .sala {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.reservation-mini .horario {
+    font-size: 12px;
+    color: var(--gray);
+    margin-top: 4px;
+}
+
+.legend-items {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+}
+
+.color-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+}
+
+.color-dot.available {
+    background: var(--available);
+}
+
+.color-dot.reserved {
+    background: var(--reserved);
+}
+
+.color-dot.in-use {
+    background: var(--in-use);
+}
+
+.color-dot.fixed {
+    background: var(--fixed);
+}
+
+.salas-container {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.section-title {
+    margin-bottom: 15px;
+}
+
+.section-title h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.section-title h2 i {
+    color: var(--primary);
+}
+
+.section-title.china {
+    margin-top: 30px;
+}
+
+.salas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.sala-card {
+    background: var(--light);
+    border-radius: 12px;
+    padding: 15px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.sala-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--available);
+}
+
+.sala-card.reserved::before {
+    background: var(--reserved);
+}
+
+.sala-card.in-use::before {
+    background: var(--in-use);
+}
+
+.sala-card.fixed::before,
+.sala-card.server::before {
+    background: var(--fixed);
+}
+
+.sala-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-color: var(--primary);
+}
+
+.sala-card.selecionada {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+.sala-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.sala-nome {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--dark);
+}
+
+.sala-icone i {
+    font-size: 20px;
+    color: var(--primary);
+}
+
+.sala-info {
+    margin-bottom: 10px;
+}
+
+.sala-capacidade,
+.sala-equipamentos,
+.sala-ocupante {
+    display: block;
+    font-size: 13px;
+    color: var(--gray);
+    margin-bottom: 4px;
+}
+
+.sala-capacidade i,
+.sala-equipamentos i,
+.sala-ocupante i {
+    width: 16px;
+    margin-right: 5px;
+    color: var(--primary);
+}
+
+.sala-status {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+.sala-status.available {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--available);
+}
+
+.sala-status.reserved {
+    background: rgba(245, 158, 11, 0.1);
+    color: var(--reserved);
+}
+
+.sala-status.in-use {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--in-use);
+}
+
+.sala-status.fixed {
+    background: rgba(100, 116, 139, 0.1);
+    color: var(--fixed);
+}
+
+.sala-card.fixed,
+.sala-card.server {
+    opacity: 0.8;
+    cursor: not-allowed;
+}
+
+.sala-card.fixed:hover,
+.sala-card.server:hover {
+    transform: none;
+    border-color: var(--fixed);
+}
+
+.sala-info-panel {
+    margin-top: 20px;
+    padding: 20px;
+    background: var(--light);
+    border-radius: 12px;
+    animation: slideUp 0.3s;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.sala-info-panel h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.sala-info-detalhes p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: var(--gray);
+}
+
+.sala-info-detalhes p i {
+    width: 20px;
+    color: var(--primary);
+}
+
+.btn-reservar {
+    width: 100%;
+    padding: 12px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 15px;
+}
+
+.btn-reservar:hover {
+    background: var(--primary-dark);
+}
+
+.reservas-panel {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.panel-header {
+    margin-bottom: 20px;
+}
+
+.panel-header h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--dark);
+    margin-bottom: 5px;
+}
+
+.panel-header h3 i {
+    color: var(--primary);
+}
+
+.data-atual {
+    font-size: 13px;
+    color: var(--gray);
+}
+
+.reservas-lista {
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.reserva-card {
+    background: var(--light);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-left: 4px solid var(--primary);
+}
+
+.reserva-card .sala-nome {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.reserva-card .titulo {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.reserva-card .horario {
+    font-size: 13px;
+    color: var(--success);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 5px;
+}
+
+.reserva-card .usuario {
+    font-size: 12px;
+    color: var(--gray);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn-cancelar {
+    margin-top: 10px;
+    padding: 5px 10px;
+    background: var(--danger);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    width: 90%;
+    max-width: 500px;
+    margin: 50px auto;
+    border-radius: 12px;
+    animation: slideDown 0.3s;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-header {
+    padding: 20px;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 18px;
+}
+
+.modal-header .close {
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--gray);
+}
+
+.modal-header .close:hover {
+    color: var(--danger);
+}
+
+form {
+    padding: 20px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.form-group label i {
+    color: var(--primary);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    font-family: inherit;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.sala-info-display {
+    padding: 10px;
+    background: var(--light);
+    border-radius: 6px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn-primary,
+.btn-secondary {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+}
+
+.btn-secondary {
+    background: var(--light);
+    color: var(--dark);
+}
+
+.btn-secondary:hover {
+    background: var(--border);
+}
+
+/* Toast */
+.toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--success);
+    color: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    display: none;
+    z-index: 1100;
+}
+
+.toast.error {
+    background: var(--danger);
+}
+
+/* Loading */
+.loading {
+    text-align: center;
+    color: var(--gray);
+    padding: 20px;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .main-content {
+        grid-template-columns: 250px 1fr 280px;
+    }
+}
+
+@media (max-width: 992px) {
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar,
+    .reservas-panel {
+        display: none;
+    }
+}
+
+.logo-new img {
+    width: 100px;
+    object-fit: cover;
+}
